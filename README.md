@@ -1,0 +1,1 @@
+Download the file weirdo2000.JPG copy-paste the code and save it as an .html file then double click the file and voila! you have a full working weirdo clock...![weirdo2000](https://github.com/user-attachments/assets/8ef0bea9-1d86-47d4-bc79-a40134574fb1)
