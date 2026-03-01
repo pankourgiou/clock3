@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Custom Image Clock</title>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #eee;
+    }
+
+    .clock {
+        position: relative;
+        width: 500px;
+        height: 500px;
+        background: url('weirdo2000.JPG') no-repeat center/contain;
+    }
+
+    .hand {
+        position: absolute;
+        bottom: 50%;
+        left: 50%;
+        transform-origin: bottom;
+        transform: translateX(-50%) rotate(0deg);
+        border-radius: 10px;
+    }
+
+    .hour {
+        width: 8px;
+        height: 120px;
+        background: black;
+        z-index: 3;
+    }
+
+    .minute {
+        width: 5px;
+        height: 170px;
+        background: black;
+        z-index: 2;
+    }
+
+    .second {
+        width: 2px;
+        height: 200px;
+        background: red;
+        z-index: 1;
+    }
+
+    .center-dot {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: black;
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 4;
+    }
+</style>
+</head>
+<body>
+
+<div class="clock">
+    <div class="hand hour" id="hour"></div>
+    <div class="hand minute" id="minute"></div>
+    <div class="hand second" id="second"></div>
+    <div class="center-dot"></div>
+</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    const seconds = now.getSeconds();
+    const minutes = now.getMinutes();
+    const hours = now.getHours();
+
+    const secondDeg = seconds * 6;
+    const minuteDeg = minutes * 6 + seconds * 0.1;
+    const hourDeg = (hours % 12) * 30 + minutes * 0.5;
+
+    document.getElementById('second').style.transform =
+        `translateX(-50%) rotate(${secondDeg}deg)`;
+
+    document.getElementById('minute').style.transform =
+        `translateX(-50%) rotate(${minuteDeg}deg)`;
+
+    document.getElementById('hour').style.transform =
+        `translateX(-50%) rotate(${hourDeg}deg)`;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
